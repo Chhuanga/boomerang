@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {PrismaService}from '../prisma/prisma.service';
 import {CreateEventDto} from './dto/create-event.dto';
 import {InjectQueue} from '@nestjs/bullmq';  
+import {Queue} from 'bullmq'
 
 
 @Injectable()
@@ -58,11 +59,10 @@ export class EventsService {
 
     const createdAttempts= await Promise.all(deliveryAttempt);
 
-        for (const attempt of createdAttempts){
-            this.webhookQueue.add('webhook', {
-                deliveryAttemptId: attempt.id
-            });
-        }
+        await Promise.all(
+            createdAttempts.map((attempt)=>
+                this.webhookQueue.add('webhook', {deliveryAttemptId: attempt.id}))
+        )
  
 
 
