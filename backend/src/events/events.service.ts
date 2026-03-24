@@ -61,7 +61,12 @@ export class EventsService {
 
         await Promise.all(
             createdAttempts.map((attempt)=>
-                this.webhookQueue.add('webhook', {deliveryAttemptId: attempt.id}))
+                this.webhookQueue.add('webhook', {deliveryAttemptId: attempt.id},
+                   {
+                    attempts:5,
+                    backoff:{type: 'exponential', delay: 5000 }
+                   } 
+                ))
         )
  
 

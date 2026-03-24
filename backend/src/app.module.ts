@@ -6,6 +6,7 @@ import { EventsModule } from './events/events.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { DeliveryProcessor} from './events/delivery.processor';
 import {BullModule} from '@nestjs/bullmq'
+import { EndpointsModule } from './endpoints/endpoints.module';
 
 @Module({
   imports: [
@@ -17,7 +18,7 @@ import {BullModule} from '@nestjs/bullmq'
       },
     }),
     
-    WebhooksModule, EventsModule, PrismaModule],
+    WebhooksModule, EventsModule, PrismaModule, EndpointsModule],
   controllers: [AppController],
   providers: [AppService, DeliveryProcessor],
 })

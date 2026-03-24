@@ -77,7 +77,7 @@ export class DeliveryProcessor extends WorkerHost {
         }
       });
 
-      //IMPORTANT: throw the error so BULLMQ knows the job failed
+      
 
       throw error
     }
