@@ -43,6 +43,7 @@ export class EndpointsService {
     
     return endpoint;
   }
+ 
 
   update(id: number, updateEndpointDto: UpdateEndpointDto) {
     return `This action updates a #${id} endpoint`;
@@ -51,4 +52,7 @@ export class EndpointsService {
   remove(id: number) {
     return `This action removes a #${id} endpoint`;
   }
+
+
+
 }
